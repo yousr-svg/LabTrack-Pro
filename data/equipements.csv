@@ -1,0 +1,3 @@
+code,designation,categorie,lieu,etat,marque,modele,details,image
+TP-001,Arduino Uno,Microcontrôleurs,Salle 201,Bon,Arduino,Uno,ATmega328P,2
+TP-002,Station de mesure,Oscilloscopes,Salle 202,Bon,Rigol,DS1054Z,4 voies,3

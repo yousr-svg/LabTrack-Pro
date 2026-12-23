@@ -1,0 +1,45 @@
+@startuml
+title LabTrack Pro • diagramme classes
+footer Oussama EL ALLIOUI • DINA ABOUSSALAH • MOHAMED YOUSR AOUANE
+class Equipement {
+ code : String
+ designation : String
+ etat : String
+ disponibilite : String
+}
+class Pret {
+ debut : LocalDate
+ echeance : LocalDate
+ retour : LocalDate
+ overdue() : boolean
+}
+class Emprunteur {
+ matricule : String
+ suspendu : boolean
+ plafond : int
+}
+class Maintenance {
+ jour : LocalDate
+ cout : BigDecimal
+ statut : String
+}
+class Utilisateur
+class Lab {
+ read()
+ write(op, row)
+ available()
+}
+class Dao {
+ list()
+ one()
+ run()
+}
+Equipement "1" -- "0..*" Pret
+Emprunteur "1" -- "0..*" Pret
+Equipement "1" -- "0..*" Maintenance
+Utilisateur "0..1" -- "0..1" Emprunteur
+Lab --> Dao
+Lab --> Utilisateur
+Lab ..> Pret
+Lab ..> Emprunteur
+@enduml

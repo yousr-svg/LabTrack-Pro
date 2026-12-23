@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<StackPane xmlns:fx="http://javafx.com/fxml/1" fx:id="root" fx:controller="com.labtrack.controller.Desktop">
+ <BorderPane fx:id="shell">
+   <left><VBox fx:id="nav" spacing="5" styleClass="nav"/></left>
+   <top><HBox fx:id="bar" spacing="14" alignment="CENTER_LEFT" styleClass="bar"/></top>
+   <center><ScrollPane xmlns="http://javafx.com/javafx/21" fitToWidth="true" fx:id="scroll" xmlns:fx="http://javafx.com/fxml/1">
+    <content><VBox fx:id="page" spacing="18" styleClass="page"/></content>
+   </ScrollPane></center>
+ </BorderPane>
+</StackPane>

@@ -1,0 +1,27 @@
+@startuml
+title LabTrack Pro • MCD
+footer Oussama EL ALLIOUI • DINA ABOUSSALAH • MOHAMED YOUSR AOUANE
+entity Emprunteur
+entity Utilisateur
+entity Equipement
+entity Pret
+entity Maintenance
+entity Inventaire
+entity Ligne
+Emprunteur ||--o{ Pret
+Equipement ||--o{ Pret
+Utilisateur ||--o{ Pret : responsable
+Utilisateur ||--o{ Maintenance : technicien
+Equipement ||--o{ Maintenance
+Categorie ||--o{ Equipement
+Localisation ||--o{ Equipement
+Inventaire ||--o{ Ligne
+Utilisateur ||--o{ Notification
+Utilisateur ||--o{ Audit
+Role ||--o{ Utilisateur
+Emprunteur ||--o{ Demande
+Equipement ||--o{ Demande
+Emprunteur ||--o{ Attente
+Equipement ||--o{ Attente
+note right of Ligne : Un code inconnu est accepté
+@enduml

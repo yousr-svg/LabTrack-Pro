@@ -1,0 +1,9 @@
+.local/
+target/
+exports/
+*.log
+.settings/
+.classpath
+.project
+*.jks
+*.p12

@@ -1,0 +1,15 @@
+@startuml
+title LabTrack Pro • sequence retour
+footer Oussama EL ALLIOUI • DINA ABOUSSALAH • MOHAMED YOUSR AOUANE
+Responsable -> Serveur : RETOUR (id, apres, observations)
+Serveur -> MySQL : verrou prêt non clôturé
+alt actif
+Serveur -> MySQL : fixer retour et état physique
+Serveur -> MySQL : notifications et audit
+Serveur -> MySQL : COMMIT
+Serveur --> Responsable : données actualisées
+else déjà rendu
+Serveur -> MySQL : ROLLBACK
+Serveur --> Responsable : refus
+end
+@enduml

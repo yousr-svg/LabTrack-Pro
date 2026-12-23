@@ -1,0 +1,20 @@
+@startuml
+title LabTrack Pro • sequence pret concurrent
+footer Oussama EL ALLIOUI • DINA ABOUSSALAH • MOHAMED YOUSR AOUANE
+participant "Poste A" as A
+participant "Transaction A" as X
+database MySQL
+participant "Transaction B" as Y
+participant "Poste B" as B
+A -> X : PRET
+X -> MySQL : verrou LAB-1002
+B -> Y : PRET
+Y -> MySQL : verrou LAB-1002 (attente)
+X -> MySQL : INSERT et COMMIT
+X --> A : succès
+MySQL --> Y : verrou acquis
+Y -> MySQL : lire actif_code
+MySQL --> Y : prêt existant
+Y -> MySQL : ROLLBACK
+Y --> B : déjà emprunté
+@enduml

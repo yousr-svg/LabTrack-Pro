@@ -1,0 +1,11 @@
+@startuml
+title LabTrack Pro • sequence pret refuse
+footer Oussama EL ALLIOUI • DINA ABOUSSALAH • MOHAMED YOUSR AOUANE
+Client -> Serveur : PRET
+Serveur -> Lab : write
+Lab -> MySQL : SELECT FOR UPDATE
+MySQL --> Lab : Maintenance
+Lab --> Serveur : ValidationException
+Serveur -> MySQL : ROLLBACK
+Serveur --> Client : Matériel indisponible
+@enduml

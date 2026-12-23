@@ -1,0 +1,15 @@
+@startuml
+title LabTrack Pro • diagramme etats equipement
+footer Oussama EL ALLIOUI • DINA ABOUSSALAH • MOHAMED YOUSR AOUANE
+[*] --> Disponible
+Disponible --> Emprunte : prêt
+Emprunte --> Disponible : bon état
+Emprunte --> Panne : endommagé
+Emprunte --> Controle : pièce manquante
+Disponible --> Maintenance : prévention
+Panne --> Maintenance : diagnostic
+Controle --> Maintenance : intervention
+Maintenance --> Disponible : contrôle validé
+Disponible --> Archive : archiver
+note right of Emprunte : Disponibilité calculée
+@enduml

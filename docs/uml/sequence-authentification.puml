@@ -1,0 +1,15 @@
+@startuml
+title LabTrack Pro • sequence authentification
+footer Oussama EL ALLIOUI • DINA ABOUSSALAH • MOHAMED YOUSR AOUANE
+Desktop -> Serveur : AUTH_LOGIN
+Serveur -> Serveur : limiter par adresse
+Serveur -> MySQL : compte actif
+MySQL --> Serveur : rôle et empreinte
+Serveur -> Serveur : BCrypt.checkpw
+alt valide
+Serveur -> Serveur : associer utilisateur à la socket
+Serveur --> Desktop : profil et listes autorisées
+else échec
+Serveur --> Desktop : identifiants incorrects
+end
+@enduml

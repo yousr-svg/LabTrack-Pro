@@ -1,0 +1,13 @@
+@startuml
+title LabTrack Pro • diagramme deploiement
+footer Oussama EL ALLIOUI • DINA ABOUSSALAH • MOHAMED YOUSR AOUANE
+node "Poste Windows" {
+ artifact "LabTrack.exe" as Client
+}
+node "Hôte du laboratoire" {
+ artifact "LabTrackServer JVM 21" as S
+ database "MySQL 8.4" as DB
+}
+Client --> S : TCP 5050 / TLS hors boucle locale
+S --> DB : JDBC 3357
+@enduml

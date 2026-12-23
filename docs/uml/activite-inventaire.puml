@@ -1,0 +1,19 @@
+@startuml
+title LabTrack Pro • activite inventaire
+footer Oussama EL ALLIOUI • DINA ABOUSSALAH • MOHAMED YOUSR AOUANE
+start
+:Choisir laboratoire, salle, catégorie et date;
+:Figer les codes attendus;
+:Justifier les prêts actifs;
+while (Autre scan ?) is (oui)
+:Lire code ou QR;
+if (Attendu ?) then (oui)
+:Présent ou à contrôler;
+else (non)
+:Inconnu, hors périmètre ou mal localisé;
+endif
+:Incrémenter passages;
+endwhile (non)
+:Clôturer et exporter les écarts;
+stop
+@enduml

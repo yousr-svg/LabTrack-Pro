@@ -1,0 +1,23 @@
+@startuml
+title LabTrack Pro • diagramme cas utilisation
+footer Oussama EL ALLIOUI • DINA ABOUSSALAH • MOHAMED YOUSR AOUANE
+left to right direction
+actor Responsable as R
+actor "Étudiant ou enseignant" as E
+actor Technicien as T
+rectangle LabTrack {
+R --> (Gérer le parc)
+R --> (Configurer les règles et comptes)
+R --> (Rapprocher les scans)
+R --> (Décider une demande)
+R --> (Enregistrer le retour)
+R --> (Prêter)
+(Prêter) ..> (Vérifier disponibilité et éligibilité) : <<include>>
+E --> (Demander un prêt)
+E --> (Déclarer un retour)
+E --> (Consulter le catalogue)
+T --> (Diagnostiquer et réparer)
+T --> (Contrôler)
+R --> (Importer et exporter)
+}
+@enduml

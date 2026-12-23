@@ -1,0 +1,16 @@
+@startuml
+title LabTrack Pro • sequence creation pret
+footer Oussama EL ALLIOUI • DINA ABOUSSALAH • MOHAMED YOUSR AOUANE
+Desktop -> LabTrackClient : PRET
+LabTrackClient -> LabTrackServer : requête JSON
+LabTrackServer -> Database : tx
+Database -> Lab : write
+Lab -> Dao : lock équipement FOR UPDATE
+Lab -> Dao : lire prêt et maintenance ouverts
+Lab -> Dao : verrou emprunteur et règles
+Lab -> Dao : INSERT prêt, notification, audit
+Lab --> Database : données filtrées
+Database -> Dao : COMMIT via connexion
+LabTrackServer --> LabTrackClient : ok
+LabTrackClient --> Desktop : affichage
+@enduml

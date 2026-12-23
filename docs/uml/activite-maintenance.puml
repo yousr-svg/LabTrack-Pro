@@ -1,0 +1,15 @@
+@startuml
+title LabTrack Pro • activite maintenance
+footer Oussama EL ALLIOUI • DINA ABOUSSALAH • MOHAMED YOUSR AOUANE
+start
+:Choisir un équipement sans prêt;
+:Affecter un technicien;
+:Signaler et bloquer le matériel;
+:Diagnostic;
+:En attente;
+:Réparation;
+:Contrôle;
+:Renseigner bilan et diagnostic;
+:Terminer et fixer le prochain contrôle;
+stop
+@enduml

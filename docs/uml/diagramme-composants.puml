@@ -1,0 +1,12 @@
+@startuml
+title LabTrack Pro • diagramme composants
+footer Oussama EL ALLIOUI • DINA ABOUSSALAH • MOHAMED YOUSR AOUANE
+[JavaFX Desktop] --> [LabTrackClient]
+[LabTrackClient] --> [LabTrackServer] : TCP / JSON
+[LabTrackServer] --> [Database] : transaction
+[LabTrackServer] --> [Lab]
+[Lab] --> [Dao]
+[Dao] --> [MySQL] : JDBC
+[Desktop FilesIO] --> [CSV Excel PDF QR]
+[JavaFX Desktop] --> [Desktop FilesIO]
+@enduml
